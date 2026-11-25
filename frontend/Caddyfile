@@ -47,3 +47,6 @@
 		file_server
 	}
 }
+
+# Outros sites do mesmo servidor, montados de /opt/apps/caddy-sites (veja docker-compose.prod.yml).
+import /etc/caddy/sites/*.caddy

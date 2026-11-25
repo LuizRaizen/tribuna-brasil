@@ -157,6 +157,11 @@ services:
     volumes:
       - caddy-data:/data
       - caddy-config:/config
+      # Outros sites hospedados no mesmo servidor (um arquivo .caddy por site). Pode ficar vazia.
+      - /opt/apps/caddy-sites:/etc/caddy/sites:ro
+    extra_hosts:
+      # Apps que rodam fora do Docker, no próprio servidor (ex.: ConverteTudo em 172.17.0.1:8010).
+      - "host.docker.internal:host-gateway"
     mem_limit: 256m
     logging: *logging
     depends_on:
